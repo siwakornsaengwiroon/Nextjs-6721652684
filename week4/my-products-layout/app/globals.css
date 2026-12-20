@@ -38,6 +38,10 @@ body {
 
 main { width: min(1050px, 88%); margin: 0 auto; flex: 1; }
 .products-panel { padding: 34px 0 48px; }
+.info-page { min-height: 55vh; padding: 45px 0; }
+.info-page h1 { margin: 0 0 12px; font-size: 28px; }
+.info-page p { color: var(--muted); line-height: 1.8; }
+.info-page a { color: var(--green); }
 .intro {
   display: flex;
   align-items: flex-end;
