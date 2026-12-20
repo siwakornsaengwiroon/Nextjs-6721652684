@@ -10,8 +10,8 @@ function getStockStatus(quantity: number) {
   }
 }
 
-export default function ProductList() {
-  const previewProducts = products.slice(0, 6);
+export default function ProductList({ limit }: { limit?: number }) {
+  const displayedProducts = limit ? products.slice(0, limit) : products;
 
   return (
     <section className="products-panel" id="products">
@@ -20,11 +20,15 @@ export default function ProductList() {
           <h2>สินค้าทั้งหมด</h2>
           <p>เลือกซื้อสินค้าจากร้านของเรา ทั้งหมด {products.length} รายการ</p>
         </div>
-        <span className="preview-count">แสดงตัวอย่าง 6 รายการ</span>
+        <span className="preview-count">
+          {limit
+            ? `แสดง ${displayedProducts.length} จาก ${products.length} รายการ`
+            : `แสดงสินค้าทั้งหมด ${products.length} รายการ`}
+        </span>
       </div>
 
       <div className="products">
-        {previewProducts.map((product) => {
+        {displayedProducts.map((product) => {
           const status = getStockStatus(product.quantity);
 
           return (
