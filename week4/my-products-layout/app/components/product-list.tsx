@@ -37,7 +37,7 @@ export default function ProductList({ limit }: { limit?: number }) {
                 <div className="badges">
                   <span className="category-badge">{product.category}</span>
                   {product.price > 1000 && (
-                    <span className="sale-badge">สินค้าราคาพิเศษ</span>
+                    <span className="sale-badge">สินค้าราคาถูก</span>
                   )}
                 </div>
                 <h3>{product.name}</h3>
