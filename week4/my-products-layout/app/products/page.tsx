@@ -1,5 +1,5 @@
 import ProductList from "../components/product-list";
 
 export default function ProductsPage() {
-  return <ProductList />;
+  return <ProductList limit={12} />;
 }
